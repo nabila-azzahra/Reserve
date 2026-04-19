@@ -4,14 +4,21 @@ import '../theme/app_theme.dart';
 import 'common_widgets.dart';
 
 const _emoji = {
-  'Futsal': '⚽', 'Badminton': '🏸', 'Basket': '🏀',
-  'Voli': '🏐', 'Tenis Meja': '🏓', 'Tenis': '🎾',
+  'Futsal': '⚽',
+  'Badminton': '🏸',
+  'Basket': '🏀',
+  'Voli': '🏐',
+  'Tenis Meja': '🏓',
+  'Tenis': '🎾',
 };
 
 const _bgColor = {
-  'Futsal': Color(0xFFEBF9F0), 'Badminton': Color(0xFFFEF3C7),
-  'Basket': Color(0xFFDBEAFE), 'Voli': Color(0xFFFCE7F3),
-  'Tenis Meja': Color(0xFFEDE9FE), 'Tenis': Color(0xFFD1FAE5),
+  'Futsal': Color(0xFFEBF9F0),
+  'Badminton': Color(0xFFFEF3C7),
+  'Basket': Color(0xFFDBEAFE),
+  'Voli': Color(0xFFFCE7F3),
+  'Tenis Meja': Color(0xFFEDE9FE),
+  'Tenis': Color(0xFFD1FAE5),
 };
 
 class FieldCard extends StatelessWidget {
@@ -25,85 +32,163 @@ class FieldCard extends StatelessWidget {
     final emoji = _emoji[field.category] ?? '🏟️';
     final bg = _bgColor[field.category] ?? AppColors.primaryLight;
 
-    return Card(
-      clipBehavior: Clip.antiAlias,
+    return Container(
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: AppColors.border),
+      ),
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(14),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            // Image
-            Container(
-              height: 95, width: double.infinity, color: bg,
-              child: Stack(children: [
-                Center(child: Text(emoji, style: const TextStyle(fontSize: 40))),
-                Positioned(
-                  top: 8, right: 8,
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
+        borderRadius: BorderRadius.circular(16),
+        child: Padding(
+          padding: const EdgeInsets.all(10.0),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // Image Section (Made smaller)
+              ClipRRect(
+                borderRadius: BorderRadius.circular(12),
+                child: field.imageUrl != null && field.imageUrl!.isNotEmpty
+                    ? Image.network(
+                        field.imageUrl!,
+                        height: 100,
+                        width: double.infinity,
+                        fit: BoxFit.cover,
+                      )
+                    : Container(
+                        height: 100,
+                        width: double.infinity,
+                        color: bg,
+                        child: Center(
+                          child: Text(
+                            emoji,
+                            style: const TextStyle(fontSize: 36),
+                          ),
+                        ),
+                      ),
+              ),
+              const SizedBox(height: 10),
+              // Name and Status
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Expanded(
+                    child: Text(
+                      field.name,
+                      style: const TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w800,
+                          color: AppColors.textPrimary),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
+                  const SizedBox(width: 4),
+                  Container(
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                     decoration: BoxDecoration(
-                      color: field.isAvailable ? AppColors.successBg : AppColors.warningBg,
+                      color: field.isAvailable
+                          ? const Color(0xFFE8FDF5)
+                          : const Color(0xFFFEF2F2),
                       borderRadius: BorderRadius.circular(6),
-                      border: Border.all(color: field.isAvailable ? AppColors.success.withOpacity(0.3) : AppColors.warning.withOpacity(0.3)),
                     ),
                     child: Text(
                       field.isAvailable ? 'Tersedia' : 'Penuh',
-                      style: TextStyle(color: field.isAvailable ? AppColors.success : AppColors.warning, fontSize: 9, fontWeight: FontWeight.w700),
-                    ),
-                  ),
-                ),
-              ]),
-            ),
-            // Info
-            Padding(
-              padding: const EdgeInsets.fromLTRB(10, 8, 10, 8),
-              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text(field.name,
-                    style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.textPrimary),
-                    maxLines: 1, overflow: TextOverflow.ellipsis),
-                const SizedBox(height: 2),
-                Text('${field.category} · ${field.locationType}',
-                    style: const TextStyle(fontSize: 10, color: AppColors.textSecondary),
-                    maxLines: 1, overflow: TextOverflow.ellipsis),
-                const SizedBox(height: 4),
-                // Kapasitas
-                Row(children: [
-                  const Icon(Icons.people_outline_rounded, size: 12, color: AppColors.textHint),
-                  const SizedBox(width: 3),
-                  Text('Kapasitas ${field.capacity} orang',
-                      style: const TextStyle(fontSize: 10, color: AppColors.textSecondary)),
-                ]),
-                const SizedBox(height: 4),
-                Row(children: [
-                  const Icon(Icons.star_rounded, size: 12, color: Color(0xFFF6AD55)),
-                  const SizedBox(width: 2),
-                  Text('${field.rating}', style: const TextStyle(fontSize: 10, fontWeight: FontWeight.w600, color: AppColors.textSecondary)),
-                  Text(' (${field.reviewCount})', style: const TextStyle(fontSize: 10, color: AppColors.textHint)),
-                ]),
-                const SizedBox(height: 6),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Flexible(child: PriceBadge(price: field.pricePerHour)),
-                    const SizedBox(width: 4),
-                    SizedBox(
-                      height: 28,
-                      child: ElevatedButton(
-                        onPressed: field.isAvailable ? onTap : null,
-                        style: ElevatedButton.styleFrom(
-                          padding: const EdgeInsets.symmetric(horizontal: 10),
-                          textStyle: const TextStyle(fontSize: 11, fontWeight: FontWeight.w600),
-                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-                        ),
-                        child: const Text('Lihat'),
+                      style: TextStyle(
+                        color: field.isAvailable
+                            ? const Color(0xFF10B981)
+                            : const Color(0xFFEF4444),
+                        fontSize: 8,
+                        fontWeight: FontWeight.w800,
                       ),
                     ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 2),
+              Text(
+                '${field.locationType} - ${field.category}',
+                style: const TextStyle(
+                    fontSize: 10,
+                    color: AppColors.textSecondary,
+                    fontWeight: FontWeight.w500),
+              ),
+              const SizedBox(height: 6),
+              // Compact Info
+              Row(
+                children: [
+                  const Icon(Icons.people_outline_rounded,
+                      size: 12, color: AppColors.textSecondary),
+                  const SizedBox(width: 4),
+                  Text(
+                    '${field.capacity} orang',
+                    style: const TextStyle(
+                        fontSize: 11, color: AppColors.textSecondary),
+                  ),
+                  const SizedBox(width: 8),
+                  if (field.rating > 0) ...[
+                    const Icon(Icons.star_rounded,
+                        size: 12, color: Color(0xFFF59E0B)),
+                    const SizedBox(width: 2),
+                    Text(
+                      '${field.rating}',
+                      style: const TextStyle(
+                          fontSize: 11,
+                          fontWeight: FontWeight.w700,
+                          color: AppColors.textPrimary),
+                    ),
                   ],
-                ),
-              ]),
-            ),
-          ],
+                ],
+              ),
+              const SizedBox(height: 10),
+              const Divider(height: 1),
+              const SizedBox(height: 10),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Expanded(
+                    child: RichText(
+                      text: TextSpan(
+                        children: [
+                          TextSpan(
+                            text: formatPrice(field.pricePerHour),
+                            style: const TextStyle(
+                                fontSize: 11,
+                                fontWeight: FontWeight.w800,
+                                color: AppColors.primary),
+                          ),
+                          const TextSpan(
+                            text: '/jam',
+                            style: TextStyle(
+                                fontSize: 9, color: AppColors.textSecondary),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                  SizedBox(
+                    height: 28,
+                    child: ElevatedButton(
+                      onPressed: onTap,
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: AppColors.primary,
+                        foregroundColor: Colors.white,
+                        elevation: 0,
+                        padding: const EdgeInsets.symmetric(horizontal: 12),
+                        shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(8)),
+                      ),
+                      child: const Text('Lihat',
+                          style: TextStyle(
+                              fontSize: 11, fontWeight: FontWeight.bold)),
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
         ),
       ),
     );

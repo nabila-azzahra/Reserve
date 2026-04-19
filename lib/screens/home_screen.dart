@@ -37,15 +37,9 @@ class _HomeScreenState extends State<HomeScreen> {
     return Scaffold(
       backgroundColor: AppColors.bgPage,
       appBar: AppBar(
-        title: const Text('E-ReservLap'),
-        actions: [
-          IconButton(
-            onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const StatusScreen())),
-            icon: const Icon(Icons.receipt_long_outlined),
-            tooltip: 'Riwayat Booking',
-          ),
-          const SizedBox(width: 4),
-        ],
+        title: const Text('E-ReservLap', style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold)),
+        centerTitle: false,
+        backgroundColor: AppColors.bgPage,
       ),
       body: RefreshIndicator(
         onRefresh: _load,
@@ -54,7 +48,9 @@ class _HomeScreenState extends State<HomeScreen> {
           physics: const AlwaysScrollableScrollPhysics(),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             _buildBanner(user),
+            const SizedBox(height: 24),
             _buildFeatures(),
+            const SizedBox(height: 24),
             _buildFieldsPreview(),
             const SizedBox(height: 32),
           ]),
@@ -65,81 +61,136 @@ class _HomeScreenState extends State<HomeScreen> {
 
   Widget _buildBanner(User? user) {
     return Container(
-      margin: const EdgeInsets.all(20),
+      width: double.infinity,
+      margin: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
       padding: const EdgeInsets.all(24),
-      decoration: BoxDecoration(color: AppColors.primary, borderRadius: BorderRadius.circular(18)),
-      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Row(children: [
+      decoration: BoxDecoration(
+        color: AppColors.primary,
+        borderRadius: BorderRadius.circular(24),
+        boxShadow: [
+          BoxShadow(
+            color: AppColors.primary.withOpacity(0.2),
+            blurRadius: 15,
+            offset: const Offset(0, 8),
+          ),
+        ],
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
           Container(
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-            decoration: BoxDecoration(color: Colors.white.withOpacity(0.2), borderRadius: BorderRadius.circular(20)),
-            child: const Row(mainAxisSize: MainAxisSize.min, children: [
-              Icon(Icons.circle, size: 7, color: Color(0xFF90EE90)),
-              SizedBox(width: 6),
-              Text('Sistem Aktif', style: TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.w500)),
-            ]),
-          ),
-        ]),
-        const SizedBox(height: 16),
-        Text(
-          user != null ? 'Halo, ${user.name.split(' ').first}! 👋' : 'Selamat Datang!',
-          style: const TextStyle(color: Colors.white, fontSize: 22, fontWeight: FontWeight.w800),
-        ),
-        const SizedBox(height: 4),
-        Text('Reservasi lapangan olahraga mudah & cepat',
-            style: TextStyle(color: Colors.white.withOpacity(0.8), fontSize: 13)),
-        const SizedBox(height: 20),
-        Row(children: [
-          Expanded(
-            child: SizedBox(
-              height: 44,
-              child: ElevatedButton.icon(
-                onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const FieldsScreen())),
-                icon: const Icon(Icons.stadium_outlined, size: 17),
-                label: const Text('Lihat Lapangan'),
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.white, foregroundColor: AppColors.primary,
-                  textStyle: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+            decoration: BoxDecoration(
+              color: Colors.white.withOpacity(0.4),
+              borderRadius: BorderRadius.circular(100),
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Container(
+                  width: 6,
+                  height: 6,
+                  decoration: const BoxDecoration(
+                    color: Color(0xFF00E676),
+                    shape: BoxShape.circle,
+                  ),
                 ),
-              ),
+                const SizedBox(width: 6),
+                const Text(
+                  'Sistem Aktif',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 11,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ],
             ),
           ),
-          const SizedBox(width: 10),
-          Expanded(
-            child: SizedBox(
-              height: 44,
-              child: OutlinedButton.icon(
-                onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const StatusScreen())),
-                icon: const Icon(Icons.receipt_long_outlined, size: 17),
-                label: const Text('Riwayat'),
-                style: OutlinedButton.styleFrom(
-                  foregroundColor: Colors.white,
-                  side: const BorderSide(color: Colors.white, width: 1.5),
-                  textStyle: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-                ),
-              ),
+          const SizedBox(height: 16),
+          Text(
+            'Halo, ${user?.name.split(' ').first ?? 'Pengguna'} 👋',
+            style: const TextStyle(
+              color: Colors.white,
+              fontSize: 28,
+              fontWeight: FontWeight.w800,
+              letterSpacing: -0.5,
             ),
           ),
-        ]),
-      ]),
+          const SizedBox(height: 4),
+          Text(
+            'Reservasi Lapangan olahraga mudah & cepat',
+            style: TextStyle(
+              color: Colors.white.withOpacity(0.8),
+              fontSize: 14,
+              fontWeight: FontWeight.w500,
+            ),
+          ),
+          const SizedBox(height: 24),
+          Row(
+            children: [
+              Expanded(
+                child: ElevatedButton.icon(
+                  onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const FieldsScreen())),
+                  icon: const Icon(Icons.apartment_rounded, size: 20),
+                  label: const Text('Lihat'),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.white,
+                    foregroundColor: AppColors.primary,
+                    elevation: 0,
+                    padding: const EdgeInsets.symmetric(vertical: 14),
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                  ),
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: OutlinedButton.icon(
+                  onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const StatusScreen())),
+                  icon: const Icon(Icons.receipt_long_rounded, size: 20),
+                  label: const Text('Riwayat'),
+                  style: OutlinedButton.styleFrom(
+                    foregroundColor: Colors.white,
+                    side: const BorderSide(color: Colors.white, width: 1.5),
+                    padding: const EdgeInsets.symmetric(vertical: 14),
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
     );
   }
 
   Widget _buildFeatures() {
     final features = [
-      (Icons.schedule_outlined, 'Cek Jadwal', 'Lihat slot & kapasitas'),
-      (Icons.touch_app_outlined, 'Booking Mudah', 'Proses cepat & simpel'),
-      (Icons.payment_outlined, 'Bayar Online', 'Via Midtrans'),
+      (Icons.access_time_filled_rounded, 'Cek Jadwal', 'Lihat slot dan Kapasitas'),
+      (Icons.touch_app_rounded, 'Booking Mudah', 'Proses cepat & simpel'),
+      (Icons.credit_card_rounded, 'Bayar Online', 'Via Midtrans'),
     ];
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       const Padding(
-        padding: EdgeInsets.fromLTRB(20, 4, 20, 14),
-        child: SectionHeader(title: 'Fitur Unggulan', subtitle: 'Semua yang Anda butuhkan'),
+        padding: EdgeInsets.symmetric(horizontal: 20),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              'Fitur Unggulan',
+              style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: AppColors.textPrimary),
+            ),
+            SizedBox(height: 4),
+            Text(
+              'Semua yang anda butuhkan',
+              style: TextStyle(fontSize: 14, color: AppColors.textSecondary),
+            ),
+          ],
+        ),
       ),
+      const SizedBox(height: 16),
       SizedBox(
-        height: 140,
+        height: 110,
         child: ListView.separated(
           scrollDirection: Axis.horizontal,
           padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -148,24 +199,37 @@ class _HomeScreenState extends State<HomeScreen> {
           itemBuilder: (_, i) {
             final f = features[i];
             return Container(
-              width: 145,
-              padding: const EdgeInsets.all(16),
+              width: 120,
+              padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
-                color: AppColors.white,
-                borderRadius: BorderRadius.circular(14),
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(20),
                 border: Border.all(color: AppColors.border),
               ),
-              child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
-                Container(
-                  width: 36, height: 36,
-                  decoration: BoxDecoration(color: AppColors.primaryLight, borderRadius: BorderRadius.circular(10)),
-                  child: Icon(f.$1, color: AppColors.primary, size: 19),
-                ),
-                const SizedBox(height: 10),
-                Text(f.$2, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.textPrimary)),
-                const SizedBox(height: 4),
-                Text(f.$3, style: const TextStyle(fontSize: 11, color: AppColors.textSecondary), maxLines: 2, overflow: TextOverflow.ellipsis),
-              ]),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Container(
+                    padding: const EdgeInsets.all(6),
+                    decoration: BoxDecoration(
+                      color: AppColors.primary.withOpacity(0.08),
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                    child: Icon(f.$1, color: AppColors.primary, size: 18),
+                  ),
+                  const Spacer(),
+                  Text(
+                    f.$2,
+                    style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w800, color: AppColors.textPrimary),
+                    maxLines: 1,
+                  ),
+                  Text(
+                    f.$3,
+                    style: const TextStyle(fontSize: 9, color: AppColors.textSecondary),
+                    maxLines: 2,
+                  ),
+                ],
+              ),
             );
           },
         ),
@@ -198,9 +262,9 @@ class _HomeScreenState extends State<HomeScreen> {
           shrinkWrap: true,
           physics: const NeverScrollableScrollPhysics(),
           padding: const EdgeInsets.symmetric(horizontal: 20),
-          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-            crossAxisCount: isWide ? 3 : 2,
-            childAspectRatio: isWide ? 0.85 : 0.72,
+          gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
+            maxCrossAxisExtent: 220,
+            mainAxisExtent: 245,
             crossAxisSpacing: 12,
             mainAxisSpacing: 12,
           ),

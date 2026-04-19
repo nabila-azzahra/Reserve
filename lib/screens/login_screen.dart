@@ -40,72 +40,124 @@ class _LoginScreenState extends State<LoginScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final size = MediaQuery.of(context).size;
+    final isWide = size.width > 600;
+
     return Scaffold(
       backgroundColor: AppColors.bgPage,
       body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(24),
-          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            const SizedBox(height: 40),
-            Container(
-              width: 64, height: 64,
-              decoration: BoxDecoration(color: AppColors.primary, borderRadius: BorderRadius.circular(18)),
-              child: const Icon(Icons.sports_soccer_rounded, color: Colors.white, size: 36),
+        child: Center(
+          child: SingleChildScrollView(
+            padding: EdgeInsets.symmetric(
+              horizontal: isWide ? size.width * 0.2 : 24,
+              vertical: 24,
             ),
-            const SizedBox(height: 24),
-            const Text('Selamat Datang!',
-                style: TextStyle(fontSize: 26, fontWeight: FontWeight.w800, color: AppColors.textPrimary)),
-            const SizedBox(height: 6),
-            const Text('Masuk ke akun E-ReservLap Anda',
-                style: TextStyle(fontSize: 14, color: AppColors.textSecondary)),
-            const SizedBox(height: 36),
-            Form(
-              key: _formKey,
-              child: Column(children: [
-                TextFormField(
-                  controller: _emailCtrl,
-                  keyboardType: TextInputType.emailAddress,
-                  decoration: const InputDecoration(
-                    labelText: 'Email',
-                    prefixIcon: Icon(Icons.email_outlined, size: 20, color: AppColors.textHint),
+            child: Column(
+              crossAxisAlignment: isWide ? CrossAxisAlignment.center : CrossAxisAlignment.start,
+              children: [
+                const SizedBox(height: 20),
+                Center(
+                  child: Container(
+                    width: 80,
+                    height: 80,
+                    decoration: BoxDecoration(
+                      gradient: AppTheme.primaryGradient,
+                      borderRadius: BorderRadius.circular(24),
+                      boxShadow: [
+                        BoxShadow(
+                          color: AppColors.primary.withOpacity(0.3),
+                          blurRadius: 20,
+                          offset: const Offset(0, 10),
+                        ),
+                      ],
+                    ),
+                    child: const Icon(Icons.sports_soccer_rounded, color: Colors.white, size: 44),
                   ),
-                  validator: (v) {
-                    if (v == null || v.trim().isEmpty) return 'Email wajib diisi';
-                    if (!v.contains('@')) return 'Format email tidak valid';
-                    return null;
-                  },
                 ),
-                const SizedBox(height: 14),
-                TextFormField(
-                  controller: _passCtrl,
-                  obscureText: _obscure,
-                  decoration: InputDecoration(
-                    labelText: 'Password',
-                    prefixIcon: const Icon(Icons.lock_outline_rounded, size: 20, color: AppColors.textHint),
-                    suffixIcon: IconButton(
-                      icon: Icon(_obscure ? Icons.visibility_outlined : Icons.visibility_off_outlined, size: 20, color: AppColors.textHint),
-                      onPressed: () => setState(() => _obscure = !_obscure),
+                const SizedBox(height: 40),
+                Text(
+                  'Selamat Datang!',
+                  textAlign: isWide ? TextAlign.center : TextAlign.start,
+                  style: const TextStyle(fontSize: 32, fontWeight: FontWeight.w900, color: AppColors.textPrimary, letterSpacing: -1),
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  'Masuk ke akun E-ReservLap Anda',
+                  textAlign: isWide ? TextAlign.center : TextAlign.start,
+                  style: const TextStyle(fontSize: 15, color: AppColors.textSecondary, fontWeight: FontWeight.w500),
+                ),
+                const SizedBox(height: 48),
+                Container(
+                  padding: const EdgeInsets.all(32),
+                  decoration: BoxDecoration(
+                    color: AppColors.white,
+                    borderRadius: BorderRadius.circular(24),
+                    border: Border.all(color: AppColors.border),
+                  ),
+                  child: Form(
+                    key: _formKey,
+                    child: Column(
+                      children: [
+                        TextFormField(
+                          controller: _emailCtrl,
+                          keyboardType: TextInputType.emailAddress,
+                          decoration: const InputDecoration(
+                            labelText: 'Alamat Email',
+                            prefixIcon: Icon(Icons.email_rounded, size: 22),
+                          ),
+                          validator: (v) {
+                            if (v == null || v.trim().isEmpty) return 'Email wajib diisi';
+                            if (!v.contains('@')) return 'Format email tidak valid';
+                            return null;
+                          },
+                        ),
+                        const SizedBox(height: 20),
+                        TextFormField(
+                          controller: _passCtrl,
+                          obscureText: _obscure,
+                          decoration: InputDecoration(
+                            labelText: 'Password',
+                            prefixIcon: const Icon(Icons.lock_rounded, size: 22),
+                            suffixIcon: IconButton(
+                              icon: Icon(_obscure ? Icons.visibility_rounded : Icons.visibility_off_rounded, size: 22),
+                              onPressed: () => setState(() => _obscure = !_obscure),
+                            ),
+                          ),
+                          validator: (v) {
+                            if (v == null || v.isEmpty) return 'Password wajib diisi';
+                            if (v.length < 6) return 'Password minimal 6 karakter';
+                            return null;
+                          },
+                        ),
+                        const SizedBox(height: 12),
+                        Align(
+                          alignment: Alignment.centerRight,
+                          child: TextButton(
+                            onPressed: () {},
+                            child: const Text('Lupa Password?', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13)),
+                          ),
+                        ),
+                        const SizedBox(height: 24),
+                        PrimaryButton(label: 'Masuk Sekarang', icon: Icons.login_rounded, isLoading: _isLoading, onPressed: _login),
+                      ],
                     ),
                   ),
-                  validator: (v) {
-                    if (v == null || v.isEmpty) return 'Password wajib diisi';
-                    if (v.length < 6) return 'Password minimal 6 karakter';
-                    return null;
-                  },
                 ),
-                const SizedBox(height: 24),
-                PrimaryButton(label: 'Masuk', icon: Icons.login_rounded, isLoading: _isLoading, onPressed: _login),
-              ]),
+                const SizedBox(height: 40),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    const Text('Belum punya akun? ', style: TextStyle(fontSize: 15, color: AppColors.textSecondary, fontWeight: FontWeight.w500)),
+                    GestureDetector(
+                      onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const RegisterScreen())),
+                      child: const Text('Daftar Gratis', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: AppColors.primary)),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 20),
+              ],
             ),
-            const SizedBox(height: 24),
-            Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-              const Text('Belum punya akun? ', style: TextStyle(fontSize: 14, color: AppColors.textSecondary)),
-              GestureDetector(
-                onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const RegisterScreen())),
-                child: const Text('Daftar', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.primary)),
-              ),
-            ]),
-          ]),
+          ),
         ),
       ),
     );
