@@ -14,17 +14,24 @@ class MainNavigation extends StatefulWidget {
 class _MainNavigationState extends State<MainNavigation> {
   int _currentIndex = 0;
 
-  final List<Widget> _screens = const [
-    HomeScreen(),
-    FieldsScreen(),
-    StatusScreen(),
-    ProfileScreen(),
-  ];
+  void _navigateToFields() {
+    setState(() => _currentIndex = 1);
+  }
+
+  void _navigateToStatus() {
+    setState(() => _currentIndex = 2);
+  }
 
   @override
   Widget build(BuildContext context) {
+    final screens = [
+      HomeScreen(onNavigateToFields: _navigateToFields, onNavigateToStatus: _navigateToStatus),
+      const FieldsScreen(showAppBar: false),
+      const StatusScreen(),
+      const ProfileScreen(),
+    ];
     return Scaffold(
-      body: IndexedStack(index: _currentIndex, children: _screens),
+      body: IndexedStack(index: _currentIndex, children: screens),
       bottomNavigationBar: Container(
         decoration: const BoxDecoration(
           color: Colors.white,

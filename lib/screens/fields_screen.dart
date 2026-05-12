@@ -6,7 +6,8 @@ import '../widgets/field_card.dart';
 import 'field_detail_screen.dart';
 
 class FieldsScreen extends StatefulWidget {
-  const FieldsScreen({super.key});
+  const FieldsScreen({super.key, this.showAppBar = true});
+  final bool showAppBar;
   @override
   State<FieldsScreen> createState() => _FieldsScreenState();
 }
@@ -45,7 +46,7 @@ class _FieldsScreenState extends State<FieldsScreen> {
   Widget build(BuildContext context) {
     final filtered = _filtered;
     return Scaffold(
-      appBar: AppBar(title: const Text('Daftar Lapangan'), leading: const BackButton()),
+      appBar: widget.showAppBar ? AppBar(title: const Text('Daftar Lapangan'), leading: const BackButton()) : null,
       body: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 1200),

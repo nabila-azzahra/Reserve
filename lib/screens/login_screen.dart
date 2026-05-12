@@ -141,7 +141,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         ),
                         const SizedBox(height: 16),
                         Align(
-                          alignment: Alignment.center,
+                          alignment: Alignment.centerRight,
                           child: TextButton(
                             onPressed: () {},
                             style: TextButton.styleFrom(

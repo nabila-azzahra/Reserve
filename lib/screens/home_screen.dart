@@ -9,7 +9,9 @@ import 'field_detail_screen.dart';
 import 'status_screen.dart';
 
 class HomeScreen extends StatefulWidget {
-  const HomeScreen({super.key});
+  const HomeScreen({super.key, this.onNavigateToFields, this.onNavigateToStatus});
+  final VoidCallback? onNavigateToFields;
+  final VoidCallback? onNavigateToStatus;
   @override
   State<HomeScreen> createState() => _HomeScreenState();
 }
@@ -131,7 +133,7 @@ class _HomeScreenState extends State<HomeScreen> {
             children: [
               Expanded(
                 child: ElevatedButton.icon(
-                  onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const FieldsScreen())),
+                  onPressed: widget.onNavigateToFields ?? () => Navigator.push(context, MaterialPageRoute(builder: (_) => const FieldsScreen())),
                   icon: const Icon(Icons.apartment_rounded, size: 20),
                   label: const Text('Lihat'),
                   style: ElevatedButton.styleFrom(
@@ -146,7 +148,7 @@ class _HomeScreenState extends State<HomeScreen> {
               const SizedBox(width: 12),
               Expanded(
                 child: OutlinedButton.icon(
-                  onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const StatusScreen())),
+                  onPressed: widget.onNavigateToStatus ?? () => Navigator.push(context, MaterialPageRoute(builder: (_) => const StatusScreen())),
                   icon: const Icon(Icons.receipt_long_rounded, size: 20),
                   label: const Text('Riwayat'),
                   style: OutlinedButton.styleFrom(
@@ -250,7 +252,7 @@ class _HomeScreenState extends State<HomeScreen> {
           title: 'Lapangan Tersedia',
           subtitle: _loading ? 'Memuat...' : '$available lapangan siap',
           trailing: TextButton(
-            onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const FieldsScreen())),
+            onPressed: widget.onNavigateToFields ?? () => Navigator.push(context, MaterialPageRoute(builder: (_) => const FieldsScreen())),
             child: const Text('Lihat Semua', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600)),
           ),
         ),
