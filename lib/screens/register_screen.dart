@@ -67,46 +67,52 @@ class _RegisterScreenState extends State<RegisterScreen> {
               vertical: 24,
             ),
             child: Column(
-              crossAxisAlignment: isWide ? CrossAxisAlignment.center : CrossAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                const SizedBox(height: 10),
-                Center(
-                  child: Container(
-                    width: 80,
-                    height: 80,
-                    decoration: BoxDecoration(
-                      gradient: AppTheme.primaryGradient,
-                      borderRadius: BorderRadius.circular(24),
-                      boxShadow: [
-                        BoxShadow(
-                          color: AppColors.primary.withOpacity(0.3),
-                          blurRadius: 20,
-                          offset: const Offset(0, 10),
-                        ),
-                      ],
-                    ),
-                    child: const Icon(Icons.sports_soccer_rounded, color: Colors.white, size: 44),
+                const SizedBox(height: 20),
+                Container(
+                  width: 78,
+                  height: 78,
+                  decoration: BoxDecoration(
+                    color: AppColors.primary,
+                    borderRadius: BorderRadius.circular(22),
+                    boxShadow: [
+                      BoxShadow(
+                        color: AppColors.primary.withOpacity(0.25),
+                        blurRadius: 20,
+                        offset: const Offset(0, 10),
+                      ),
+                    ],
                   ),
+                  child: const Icon(Icons.sports_soccer_rounded, color: Colors.white, size: 38),
                 ),
                 const SizedBox(height: 32),
-                Text(
-                  'Daftar Akun',
-                  textAlign: isWide ? TextAlign.center : TextAlign.start,
-                  style: const TextStyle(fontSize: 32, fontWeight: FontWeight.w900, color: AppColors.textPrimary, letterSpacing: -1),
+                const Text(
+                  'Daftar Sekarang',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(fontSize: 30, fontWeight: FontWeight.w900, color: AppColors.textPrimary),
                 ),
                 const SizedBox(height: 8),
-                Text(
-                  'Buat akun baru untuk mulai reservasi',
-                  textAlign: isWide ? TextAlign.center : TextAlign.start,
-                  style: const TextStyle(fontSize: 15, color: AppColors.textSecondary, fontWeight: FontWeight.w500),
+                const Text(
+                  'Isi data diri anda untuk membuat akun',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(fontSize: 14, color: AppColors.textSecondary, fontWeight: FontWeight.w500),
                 ),
-                const SizedBox(height: 40),
+                const SizedBox(height: 32),
                 Container(
-                  padding: const EdgeInsets.all(32),
+                  width: double.infinity,
+                  padding: const EdgeInsets.all(24),
                   decoration: BoxDecoration(
                     color: AppColors.white,
                     borderRadius: BorderRadius.circular(24),
                     border: Border.all(color: AppColors.border),
+                    boxShadow: [
+                      BoxShadow(
+                        color: AppColors.textPrimary.withOpacity(0.05),
+                        blurRadius: 18,
+                        offset: const Offset(0, 10),
+                      ),
+                    ],
                   ),
                   child: Form(
                     key: _formKey,
@@ -116,7 +122,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           controller: _nameCtrl,
                           textCapitalization: TextCapitalization.words,
                           decoration: const InputDecoration(
-                            labelText: 'Nama Lengkap',
+                            hintText: 'Nama Lengkap',
                             prefixIcon: Icon(Icons.person_rounded, size: 22),
                           ),
                           validator: (v) => (v == null || v.trim().isEmpty) ? 'Nama wajib diisi' : null,
@@ -126,7 +132,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           controller: _emailCtrl,
                           keyboardType: TextInputType.emailAddress,
                           decoration: const InputDecoration(
-                            labelText: 'Alamat Email',
+                            hintText: 'Email',
                             prefixIcon: Icon(Icons.email_rounded, size: 22),
                           ),
                           validator: (v) {
@@ -140,7 +146,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           controller: _phoneCtrl,
                           keyboardType: TextInputType.phone,
                           decoration: const InputDecoration(
-                            labelText: 'Nomor WhatsApp',
+                            hintText: 'No. Whatsapp',
                             prefixIcon: Icon(Icons.phone_rounded, size: 22),
                           ),
                           validator: (v) {
@@ -154,7 +160,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           controller: _passCtrl,
                           obscureText: _obscure,
                           decoration: InputDecoration(
-                            labelText: 'Password',
+                            hintText: 'Password',
                             prefixIcon: const Icon(Icons.lock_rounded, size: 22),
                             suffixIcon: IconButton(
                               icon: Icon(_obscure ? Icons.visibility_rounded : Icons.visibility_off_rounded, size: 22),
@@ -172,7 +178,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           controller: _confirmCtrl,
                           obscureText: _obscureConfirm,
                           decoration: InputDecoration(
-                            labelText: 'Konfirmasi Password',
+                            hintText: 'Confirm Password',
                             prefixIcon: const Icon(Icons.lock_rounded, size: 22),
                             suffixIcon: IconButton(
                               icon: Icon(_obscureConfirm ? Icons.visibility_rounded : Icons.visibility_off_rounded, size: 22),
@@ -185,13 +191,13 @@ class _RegisterScreenState extends State<RegisterScreen> {
                             return null;
                           },
                         ),
-                        const SizedBox(height: 32),
+                        const SizedBox(height: 24),
                         PrimaryButton(label: 'Daftar Sekarang', icon: Icons.person_add_rounded, isLoading: _isLoading, onPressed: _register),
                       ],
                     ),
                   ),
                 ),
-                const SizedBox(height: 32),
+                const SizedBox(height: 24),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
